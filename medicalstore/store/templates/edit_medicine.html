@@ -1,0 +1,16 @@
+{% extends 'layout/app-layout.html' %}
+
+{% block content %}
+<h2>Edit Medicine</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <label for="name">Medicine Name:</label>
+    <input type="text" name="name" id="name" value="{{ medicine.name }}" required><br><br>
+
+    <label for="stock">Stock:</label>
+    <input type="number" name="stock" id="stock" value="{{ medicine.stock }}" required><br><br>
+
+    <button type="submit">Save Changes</button>
+</form>
+{% endblock %}

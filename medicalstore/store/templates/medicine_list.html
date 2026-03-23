@@ -1,0 +1,67 @@
+{% extends 'layout/app-layout.html' %}
+
+{% block content %}
+<h2>My Medicines</h2>
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: red;">{{ message }}</p></style>
+    {% endfor %}
+{% endif %}
+
+<div style="margin-bottom: 15px;">
+    <a href="{% url 'add_medicine' %}">Add Medicine</a>
+</div>
+
+
+<form method="get" style="margin-bottom: 15px;">
+    <input type="text" name="search" placeholder="Search medicine..." value="{{ request.GET.search }}">
+    <button type="submit">Search</button>
+</form>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Name</th>
+        <th>Stock</th>
+        <th>Added Time</th>
+        <th>Actions</th>
+    </tr>
+
+    {% if page_obj %}
+        {% for medicine in page_obj %}
+        <tr>
+            <td>{{ medicine.name }}</td>
+            <td>{{ medicine.stock }}</td>
+            <td>{{ medicine.created_at }}</td>
+            <td>
+                <a href="{% url 'edit_medicine' medicine.id %}">Edit</a> |
+                <a href="{% url 'delete_medicine' medicine.id %}"
+                   onclick="return confirm('Are you sure you want to delete this medicine?');">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="4">No medicines found.</td>
+        </tr>
+    {% endif %}
+</table>
+
+<div style="margin-top: 15px;">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
+            Previous
+        </a>
+    {% endif %}
+
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
+            Next
+        </a>
+    {% endif %}
+</div>
+
+{% endblock %}
